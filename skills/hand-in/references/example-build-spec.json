@@ -1,0 +1,45 @@
+{
+  "project": {
+    "name": "Unit 2 – NRC Code Compliance",
+    "startDate": "2027-01-04",
+    "description": "Bring Unit 2 into compliance with the findings in the NRC inspection letter (Oct 2026) before the restart review.\nSources: NRC letter 2026-10-12, email thread with the NRC regional office (Oct–Nov 2026).",
+    "holidays": ["2027-01-18", "2027-02-15"],
+    "budget": 450000
+  },
+  "resources": [
+    { "key": "pm",   "name": "Project Manager",       "rate": 950 },
+    { "key": "lic",  "name": "Licensing Engineer",    "rate": 1300 },
+    { "key": "mech", "name": "Mechanical Contractor", "rate": 0 },
+    { "key": "qa",   "name": "QA / Inspection",       "rate": 1100 }
+  ],
+  "tasks": [
+    { "key": "kickoff", "name": "Compliance program kickoff", "milestone": true, "resources": ["pm"] },
+    { "key": "assess", "name": "Assessment", "children": [
+      { "key": "gap",  "name": "Gap analysis against NRC findings", "duration": "2w", "deps": ["kickoff"],
+        "resources": ["lic", "pm@25"], "points": 5,
+        "notes": "Source: NRC letter 2026-10-12, findings 1–4." },
+      { "key": "plan", "name": "Corrective action plan", "duration": "1w", "deps": ["gap"],
+        "resources": [{ "ref": "lic", "engage": 50 }, "pm"], "points": 3 }
+    ]},
+    { "key": "fix", "name": "Remediation", "deps": ["plan"], "children": [
+      { "key": "valves", "name": "Replace non-conforming relief valves", "duration": "3w",
+        "resources": ["mech"], "points": 11,
+        "notes": "Assumption: parts lead time already covered – confirm with procurement." },
+      { "key": "docs", "name": "Update procedures and drawings", "duration": "10d", "deps": ["valves SS+5d"],
+        "resources": ["lic"], "points": 5 }
+    ]},
+    { "key": "verify", "name": "QA verification walkdown", "duration": "1w", "deps": ["valves", "docs"],
+      "resources": ["qa", "pm@20"], "points": 3 },
+    { "key": "submit", "name": "Submit compliance report to NRC", "milestone": true, "deps": ["verify"],
+      "resources": ["lic"], "start": "2027-03-01" }
+  ],
+  "raid": [
+    { "type": "Risk", "title": "Relief valve delivery may slip past the outage window", "severity": "High", "owners": ["mech"],
+      "due": "2027-01-29", "tasks": ["valves"],
+      "detail": "Cause: single qualified vendor, 8-week lead time. Impact: remediation and verification move right. Mitigation: place the order in week 1; ask for a second source.\nSource: email from the NRC regional office 2026-11-03." },
+    { "type": "Assumption", "title": "NRC reviews the corrective action plan within 10 working days", "severity": "Med", "owners": ["lic"],
+      "tasks": ["plan"], "detail": "Assumption: not stated in the sources; based on the previous review cycle. If longer, the submission milestone moves." },
+    { "type": "Decision", "title": "Use the existing QA contractor for verification", "severity": "Low", "status": "Closed", "owners": ["pm", "qa"],
+      "detail": "Source: kickoff email 2026-12-02." }
+  ]
+}

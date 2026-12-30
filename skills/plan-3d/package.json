@@ -1,0 +1,11 @@
+{
+  "name": "timeline-pro-3d-view",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Build tools for the Plan 3D skill: renders a Timeline Pro plan as a self-contained, offline 3D page (three.js, bundled with esbuild).",
+  "scripts": {
+    "build": "python3 scripts/build.py"
+  },
+  "dependencies": { "three": "0.170.0" },
+  "devDependencies": { "esbuild": "^0.24.0" }
+}
