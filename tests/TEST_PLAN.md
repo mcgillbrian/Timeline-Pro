@@ -1,6 +1,6 @@
 # Timeline Pro: end-to-end test plan
 
-Automated tests for `TimelinePro 2.html` and the Hand-In Skill script (`skills/hand-in/scripts/handin.py`).
+Automated tests for `TimelinePro.html` and the Hand-In Skill script (`skills/hand-in/scripts/handin.py`).
 An AI agent (or anyone) runs them with one command; no packages to install.
 
 ```bash

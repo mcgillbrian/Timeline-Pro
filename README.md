@@ -2,11 +2,11 @@
 
 A single-file, browser-based project planner. Build a task list with durations, dependencies and resources, and see it as a Gantt chart with a critical path, slack and overdue highlighting.
 
-The whole app is one self-contained HTML file (`TimelinePro 2.html`). There is no build step, no server and no install: open the file in a modern browser and it runs.
+The whole app is one self-contained HTML file (`TimelinePro.html`). There is no build step, no server and no install: open the file in a modern browser and it runs.
 
 ## Getting started
 
-1. Open `TimelinePro 2.html` in Chrome, Edge or another modern browser.
+1. Open `TimelinePro.html` in Chrome, Edge or another modern browser.
 2. Click **New project**, or **Open** to load a saved `.json` or `.csv` project.
 3. Set the project name and start date, then add tasks.
 
@@ -65,7 +65,7 @@ The agent reads the sources, asks about anything it can't find, and walks you th
 - **Requires:** Python 3.8+ (standard library only) for `scripts/handin.py`, which builds, checks and schedules the plan the same way the app does. Run `python3 skills/hand-in/scripts/handin.py --help` for its commands.
 - **Spec format:** [`references/spec-format.md`](skills/hand-in/references/spec-format.md).
 
-Neither skill is part of the app itself: `TimelinePro 2.html` stays a standalone file.
+Neither skill is part of the app itself: `TimelinePro.html` stays a standalone file.
 
 ## Plan 3D Skill (AI agents)
 
@@ -110,7 +110,7 @@ Neither skill is part of the app itself: `TimelinePro 2.html` stays a standalone
 
 ## Development
 
-No dependencies. Replace `TimelinePro 2.html` directly and reload the browser to see changes.
+No dependencies. Replace `TimelinePro.html` directly and reload the browser to see changes.
 
 ## License
 

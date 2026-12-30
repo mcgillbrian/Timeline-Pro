@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 export const TESTS = dirname(fileURLToPath(import.meta.url));
 export const ROOT = join(TESTS, '..');
-export const APP = process.env.APP || join(ROOT, 'TimelinePro 2.html');
+export const APP = process.env.APP || join(ROOT, 'TimelinePro.html');
 export const NOW = process.env.NOW || '2027-01-20T12:00:00';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
